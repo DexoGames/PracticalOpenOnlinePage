@@ -1,4 +1,4 @@
-import type { Badge, Game, ImageFocus, Project } from "../types/content";
+import type { Badge, Game, ImageFocus, Project, ProjectScreenshot } from "../types/content";
 
 export interface CardLink {
   label: string;
@@ -11,6 +11,7 @@ export interface CardModel {
   id: string;
   title: string;
   image: string;
+  screenshot?: ProjectScreenshot;
   typeLabel: string;
   description: string;
   tags: string[];
@@ -40,6 +41,7 @@ export function gameToCard(game: Game): CardModel {
     id: game.id,
     title: game.title,
     image: game.image,
+    screenshot: game.screenshot,
     typeLabel: platformLabel(game.platform),
     description: game.description,
     tags: game.tags,
@@ -56,7 +58,7 @@ export function projectToCard(project: Project): CardModel {
   if (project.links.play)
     links.push({ label: "Play Now", href: project.links.play, variant: "primary" });
   if (project.links.demo)
-    links.push({ label: "Live Demo", href: project.links.demo, variant: "primary" });
+    links.push({ label: "Open app", href: project.links.demo, variant: "primary" });
   if (project.links.github)
     links.push({ label: "GitHub", href: project.links.github, variant: "secondary" });
 
@@ -64,6 +66,7 @@ export function projectToCard(project: Project): CardModel {
     id: project.id,
     title: project.title,
     image: project.image,
+    screenshot: project.screenshot,
     typeLabel: project.subtext || "Project",
     description: project.description,
     tags: project.tags,

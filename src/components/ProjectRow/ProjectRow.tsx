@@ -11,8 +11,7 @@ interface ProjectRowProps {
   /** Which side the cover image sits on. ("center" reserved for future use.) */
   imageSide?: "left" | "right" | "center";
   tone?: "black" | "cream" | "orange";
-  /** 1-based position, rendered as a big zero-padded index. */
-  index?: number;
+  priority?: boolean;
 }
 
 /** Full-bleed project/game row: big cover image on one side, varied info on the other. */
@@ -20,7 +19,7 @@ export function ProjectRow({
   card,
   imageSide = "left",
   tone = "cream",
-  index,
+  priority = false,
 }: ProjectRowProps) {
   const meta = [card.genre, card.year, card.typeLabel].filter(Boolean);
 
@@ -29,30 +28,27 @@ export function ProjectRow({
       className={cx(styles.row, styles[tone], styles[imageSide])}
       data-explodable
     >
-      <div className={styles.media}>
+      <div
+        className={cx(styles.media, card.screenshot && styles.screenshot)}
+        style={{ backgroundColor: card.screenshot?.background }}
+      >
         <img
           src={card.image}
-          alt={card.title}
+          alt={card.screenshot?.alt ?? ""}
+          loading={priority ? "eager" : "lazy"}
           style={{ objectPosition: card.imageFocus ?? "center" }}
           onError={placeholderOnError(card.title)}
         />
       </div>
       <div className={styles.info}>
-        <div className={styles.topline}>
-          {index != null && (
-            <span className={styles.index}>
-              {String(index).padStart(2, "0")}
-            </span>
-          )}
-          <Badge
-            badge={card.badge}
-            inDevelopment={card.inDevelopment}
-            className={tone === "orange" ? styles.altBadge : undefined}
-          />
-        </div>
+        <Badge
+          badge={card.badge}
+          inDevelopment={card.inDevelopment}
+          className={cx(styles.badge, tone === "orange" && styles.altBadge)}
+        />
         <h3 className={styles.title}>{card.title}</h3>
         {meta.length > 0 && (
-          <p className={styles.meta}>{meta.join("  //  ")}</p>
+          <p className={styles.meta}>{meta.join(" · ")}</p>
         )}
         <p className={styles.desc}>{card.description}</p>
         <TagList tags={card.tags} />

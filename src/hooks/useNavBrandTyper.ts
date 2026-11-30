@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 interface TyperOptions {
+  enabled?: boolean;
   typeSpeed?: number;
   deleteSpeed?: number;
   pause?: number;
@@ -16,11 +17,13 @@ interface TyperOptions {
 export function useNavBrandTyper(
   suffixes: string[],
   holdTimes: number[],
-  { typeSpeed = 100, deleteSpeed = 50, pause = 300 }: TyperOptions = {},
+  { enabled = true, typeSpeed = 100, deleteSpeed = 50, pause = 300 }: TyperOptions = {},
 ): string {
   const [text, setText] = useState(suffixes[0] ?? "");
 
   useEffect(() => {
+    if (!enabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     let index = 0;
     let timer: ReturnType<typeof setTimeout>;
     let interval: ReturnType<typeof setInterval>;
@@ -68,7 +71,7 @@ export function useNavBrandTyper(
       clearTimeout(timer);
       clearInterval(interval);
     };
-  }, [suffixes, holdTimes, typeSpeed, deleteSpeed, pause]);
+  }, [enabled, suffixes, holdTimes, typeSpeed, deleteSpeed, pause]);
 
   return text;
 }

@@ -32,7 +32,6 @@ export function PhotosPage() {
 
         <div className={styles.header}>
           <h1>Dexo Photos</h1>
-          <p>A collection of my photography work</p>
           <p>instagram @dexo.photos</p>
         </div>
 

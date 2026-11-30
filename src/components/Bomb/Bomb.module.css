@@ -1,178 +1,201 @@
 .root {
+    --ink: #191b18;
+    --face: #eda044;
+    --timer: #ffbd57;
     position: fixed;
-    bottom: 18px;
-    right: 18px;
     z-index: 9999;
-    width: 132px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(17px, env(safe-area-inset-bottom));
+    width: clamp(96px, 10vw, 134px);
+    display: grid;
+    justify-items: center;
+    pointer-events: none;
 }
 
-/* --- fuse: a little curved cord rising from the cap, with a spark at the tip --- */
-.fuse {
-    position: relative;
-    width: 26px;
-    height: 22px;
-    margin-left: 30px; /* curve leans to the right of the cap */
-    border-top: 3px solid #7c6a45;
-    border-right: 3px solid #7c6a45;
-    border-top-right-radius: 16px;
-    z-index: 1;
+.bombArt {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    transform-origin: 48% 94%;
+    filter: drop-shadow(0 2px 2px rgb(13 13 20 / 16%));
 }
 
-.spark {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff 0%, #ffe27a 35%, #ff9a2e 70%, rgba(255, 120, 20, 0) 100%);
-    box-shadow: 0 0 10px 3px rgba(255, 175, 50, 0.85);
-    animation: sparkle 0.45s ease-in-out infinite alternate;
+.digits {
+    font: 700 21px var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    fill: var(--timer);
+    letter-spacing: 1px;
 }
 
-@keyframes sparkle {
-    0% { transform: scale(0.65); opacity: 0.65; }
-    100% { transform: scale(1.3); opacity: 1; }
+.ember { animation: sizzle 380ms ease-in-out infinite alternate; }
+.cinders { animation: scatter 660ms ease-out infinite; }
+
+@keyframes sizzle {
+    from { transform: rotate(-14deg) scale(0.86); }
+    to { transform: rotate(12deg) scale(1.1); }
 }
 
-/* --- cap: the metal neck on top of the bomb --- */
-.cap {
-    width: 34px;
-    height: 15px;
-    margin-bottom: -5px;
-    background: linear-gradient(#6a6a6a, #2c2c2c);
-    border: 1px solid #1a1a1a;
-    border-bottom: none;
-    clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
-    z-index: 2;
-}
-
-/* --- sphere: the round, shaded bomb body --- */
-.sphere {
-    position: relative;
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 33% 27%, #4c4c4c 0%, #1d1d1d 44%, #060606 100%);
-    box-shadow:
-        inset -9px -9px 20px rgba(0, 0, 0, 0.75),
-        inset 7px 7px 14px rgba(255, 255, 255, 0.07),
-        4px 7px 16px rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* specular highlight */
-.sphere::before {
-    content: "";
-    position: absolute;
-    top: 15%;
-    left: 20%;
-    width: 38px;
-    height: 24px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%);
-    filter: blur(1px);
-}
-
-.timer {
-    position: relative;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 2.2rem;
-    line-height: 1;
-    color: #4ee07a;
-    text-shadow: 0 0 12px rgba(78, 224, 122, 0.7);
+@keyframes scatter {
+    from { opacity: 0; transform: scale(0.5); }
+    30% { opacity: 1; }
+    to { opacity: 0; transform: scale(1.28); }
 }
 
 .defuseBtn {
-    margin-top: 12px;
-    width: 100%;
-    background: var(--orange);
-    color: var(--orange-ink);
-    border: none;
-    padding: 8px 12px;
-    cursor: pointer;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 0.72rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    min-width: 100px;
+    width: 85%;
+    margin-top: -10px;
+    padding: 5px 7px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--face);
+    color: var(--ink);
+    font: 700 clamp(0.7rem, 1vw, 0.84rem) var(--font-mono);
+    line-height: 1;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    transition: background 0.15s ease;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    pointer-events: auto;
 }
 
-.defuseBtn:hover {
-    background: var(--orange-deep);
+.defuseBtn svg { width: 1.25em; height: 1.25em; }
+
+.defuseBtn::before {
+    content: "";
+    position: absolute;
+    inset: 3px auto 6px 2px;
+    width: 4px;
+    background: repeating-linear-gradient(-45deg, transparent 0 3px, var(--ink) 3px 6px);
+    opacity: 0.75;
 }
 
-/* --- critical state (<=10s) --- */
-.critical {
-    animation: pulse-critical 0.5s infinite;
+@media (hover: hover) {
+    .defuseBtn:hover { background: #ffb653; }
 }
 
-.critical .sphere {
-    background: radial-gradient(circle at 33% 27%, #7a2020 0%, #2a0707 50%, #110202 100%);
-    box-shadow:
-        inset -9px -9px 20px rgba(0, 0, 0, 0.75),
-        0 0 22px rgba(255, 45, 45, 0.55);
+.defuseBtn:active,
+.defused .defuseBtn {
+    background: var(--face);
 }
 
-.critical .spark {
-    animation-duration: 0.18s;
+.defuseBtn:focus-visible { outline: 3px solid #fff8dc; outline-offset: 4px; }
+.defused { --face: #a9dcac; --timer: #a9dcac; }
+.critical { --timer: #ff8561; }
+.critical .bombArt { animation: wobble 400ms ease-in-out infinite alternate; }
+
+@keyframes wobble {
+    from { transform: rotate(-4deg) scale(1.02, 0.98); }
+    to { transform: rotate(4deg) scale(0.98, 1.03); }
 }
 
-@keyframes pulse-critical {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.04); }
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
-/* --- explosion overlay --- */
-.explosionOverlay {
+.blast {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(180, 30, 30, 0.85);
+    inset: 0;
     z-index: 99999;
-    opacity: 0;
+    overflow: hidden;
     pointer-events: none;
-    transition: opacity 0.15s ease;
 }
 
-.explosionOverlay.active {
-    opacity: 1;
-    animation: flash-red 0.4s ease-out;
+.origin {
+    position: absolute;
+    right: calc(max(14px, env(safe-area-inset-right)) + clamp(48px, 5vw, 67px));
+    bottom: calc(max(17px, env(safe-area-inset-bottom)) + clamp(66px, 6.5vw, 87px));
 }
 
-@keyframes flash-red {
-    0% { background: rgba(255, 100, 100, 1); }
-    50% { background: rgba(200, 50, 50, 0.9); }
-    100% { background: rgba(180, 30, 30, 0.85); }
+.origin > i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: -50% -50%;
+    animation-delay: var(--delay, 0ms);
+    animation-fill-mode: both;
 }
 
-@media (max-width: 768px) {
-    .root {
-        width: 100px;
-        bottom: 12px;
-        right: 12px;
-    }
+.shockwave {
+    border-radius: 50%;
+    width: 110vmax;
+    aspect-ratio: 1;
+    border: max(3px, 0.6vmin) solid #ffce78;
+    box-shadow: 0 0 2vmin #ffba6655, inset 0 0 1vmin #ffd39955;
+    animation: shockwave 780ms cubic-bezier(0.12, 0.65, 0.26, 1);
+}
 
-    .sphere {
-        width: 96px;
-        height: 96px;
-    }
+@keyframes shockwave {
+    0% { opacity: 0; transform: scale(0.04); }
+    12% { opacity: 0.8; }
+    100% { opacity: 0; transform: scale(2.1); }
+}
 
-    .timer {
-        font-size: 1.6rem;
-    }
+.puff {
+    width: var(--size);
+    aspect-ratio: 1.08;
+    border-radius: 43% 57% 39% 61% / 55% 41% 59% 45%;
+    background: radial-gradient(ellipse at 28% 28%, #c5ad91 3%, #938778 33%, #68665f 70%, #454844);
+    box-shadow: inset -0.65vmin -0.8vmin 1vmin #393a3655;
+    animation: billow 1640ms cubic-bezier(0.12, 0.7, 0.28, 1);
+}
 
-    .defuseBtn {
-        font-size: 0.62rem;
-        padding: 6px 8px;
+@keyframes billow {
+    0% { opacity: 0; transform: scale(0.12); }
+    18% { opacity: 0.98; }
+    54% { opacity: 0.94; transform: translate(var(--travel-x), var(--travel-y)) scale(1); }
+    100% { opacity: 0; transform: translate(calc(var(--travel-x) * 1.25), calc(var(--travel-y) - 9vmin)) scale(1.23); }
+}
+
+.emberTrail {
+    width: var(--size);
+    height: calc(var(--size) * 0.64);
+    background: #ffce70;
+    clip-path: polygon(0 66%, 67% 0, 100% 19%, 83% 81%, 23% 100%);
+    animation: toss 1220ms cubic-bezier(0.16, 0.63, 0.35, 1);
+}
+
+.emberTrail:nth-child(3n) { background: #ff8c47; }
+
+@keyframes toss {
+    0% { opacity: 0; transform: rotate(var(--tilt)) scale(0); }
+    12% { opacity: 1; }
+    48% { opacity: 1; transform: translate(calc(var(--travel-x) * 0.78), var(--travel-y)) rotate(var(--tilt)) scale(2.8, 1); }
+    100% { opacity: 0; transform: translate(var(--travel-x), calc(var(--travel-y) + 16vmin)) rotate(80deg) scale(0.65); }
+}
+
+.fireball {
+    width: clamp(110px, 30vmin, 320px);
+    aspect-ratio: 1;
+    border-radius: 46% 54% 43% 57% / 57% 44% 56% 43%;
+    background: radial-gradient(ellipse at 44% 36%, #ffedaa 15%, #ffbf4d 44%, #f58b39 65%, #bd532e 84%);
+    box-shadow: 0 0 4vmin #ffba7066;
+    animation: pop 490ms ease-out;
+}
+
+@keyframes pop {
+    0% { opacity: 0; transform: scale(0.14, 0.09); }
+    24% { opacity: 1; transform: scale(0.95, 1.12); }
+    52% { transform: scale(1.1, 0.96); }
+    100% { opacity: 0; transform: scale(1.16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ember, .cinders, .critical .bombArt { animation: none; }
+    .blast .origin > i { display: none; }
+    .blast .origin > .fireball {
+        display: block;
+        width: 72px;
+        animation: none;
     }
 }

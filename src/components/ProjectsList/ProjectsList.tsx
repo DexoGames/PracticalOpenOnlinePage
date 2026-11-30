@@ -7,7 +7,6 @@ interface ProjectsListProps {
   id: string;
   icon: string;
   label: string;
-  description?: string;
   cards: CardModel[];
   emptyMessage: string;
 }
@@ -17,7 +16,6 @@ export function ProjectsList({
   id,
   icon,
   label,
-  description,
   cards,
   emptyMessage,
 }: ProjectsListProps) {
@@ -28,7 +26,6 @@ export function ProjectsList({
           <SectionHeader
             icon={icon}
             label={label}
-            description={description}
             tone="black"
           />
         </div>
@@ -43,7 +40,6 @@ export function ProjectsList({
           <ProjectRow
             key={card.id}
             card={card}
-            index={i + 1}
             tone={i % 2 === 0 ? "cream" : "black"}
             imageSide={i % 2 === 0 ? "left" : "right"}
           />

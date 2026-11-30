@@ -17,7 +17,7 @@ const CSP =
 function injectCspOnBuild(): Plugin {
   return {
     name: "inject-csp-on-build",
-    apply: "build",
+    apply: (_config, { command, isSsrBuild }) => command === "build" && !isSsrBuild,
     transformIndexHtml(html) {
       return html.replace(
         "</title>",
@@ -32,6 +32,7 @@ function injectCspOnBuild(): Plugin {
 function spaFallback(): Plugin {
   return {
     name: "spa-404-fallback",
+    apply: (_config, { command, isSsrBuild }) => command === "build" && !isSsrBuild,
     closeBundle() {
       const dist = resolve(__dirname, "dist");
       const index = resolve(dist, "index.html");

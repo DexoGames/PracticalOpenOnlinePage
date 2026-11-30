@@ -48,3 +48,9 @@
     16% { transform: skewX(-20deg) translateX(420%); }
     100% { transform: skewX(-20deg) translateX(420%); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .award::after {
+        animation: none;
+    }
+}

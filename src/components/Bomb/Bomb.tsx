@@ -1,247 +1,137 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { cx } from "../../lib/cx";
+import { BombArt } from "./BombArt";
+import { BombBurst } from "./BombBurst";
 import styles from "./Bomb.module.css";
 
 const START_TIME = 60;
+const BLAST_DURATION = 1900;
+type Phase = "armed" | "defused" | "bursting" | "spent";
 
-/**
- * The "defuse the bomb" gimmick. A 60s countdown (persisted across reloads and
- * route changes) that — if it reaches zero — flings the page apart. Mounted once
- * outside the page-wrapper so it survives navigation and isn't blown up itself.
- */
+function countdownEnd() {
+  const now = Date.now();
+  const freshEnd = now + START_TIME * 1000;
+  try {
+    const savedEnd = Number(localStorage.getItem("bombTimestamp"))
+      + Number(localStorage.getItem("bombTimeLeft")) * 1000;
+    if (savedEnd > now && savedEnd <= freshEnd) return savedEnd;
+
+    localStorage.setItem("bombTimeLeft", String(START_TIME));
+    localStorage.setItem("bombTimestamp", String(now));
+  } catch {
+    // The countdown also works when browser storage is unavailable.
+  }
+  return freshEnd;
+}
+
+function clearCountdown() {
+  try {
+    localStorage.removeItem("bombTimeLeft");
+    localStorage.removeItem("bombTimestamp");
+  } catch {
+    // Storage is optional.
+  }
+}
+
+function tossPagePieces(wrapper: HTMLElement) {
+  const pieces = wrapper.querySelectorAll<HTMLElement>("h1, h2, h3, p, img, a, button, [data-explodable] li");
+  const visible = Array.from(pieces).filter((piece) => {
+    if (piece.closest("[inert]") || piece.parentElement?.closest("a, button, li")) return false;
+    const rect = piece.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight
+      && rect.right > 0 && rect.left < innerWidth;
+  });
+
+  return visible.slice(0, 45).map((piece) => {
+    const rect = piece.getBoundingClientRect();
+    const angle = Math.atan2(rect.top + rect.height / 2 - innerHeight, rect.left + rect.width / 2 - innerWidth);
+    const distance = 85 + Math.random() * 180;
+    const x = Math.round(Math.cos(angle) * distance);
+    const y = Math.round(Math.sin(angle) * distance);
+    const tilt = Math.round((Math.random() - 0.5) * 46);
+
+    return piece.animate([
+      { translate: "0 0", rotate: "0deg" },
+      { translate: `${x}px ${y}px`, rotate: `${tilt}deg`, offset: 0.3 },
+      { translate: `${-x * 0.06}px ${-y * 0.06}px`, rotate: `${-tilt * 0.08}deg`, offset: 0.82 },
+      { translate: "0 0", rotate: "0deg" },
+    ], { duration: 1060 + Math.random() * 250, easing: "ease-out" });
+  });
+}
+
 export function Bomb() {
-  const [timeLeft, setTimeLeft] = useState(START_TIME);
-  const [critical, setCritical] = useState(false);
-  const [timerColor, setTimerColor] = useState<string | undefined>(undefined);
-  const [defuseLabel, setDefuseLabel] = useState("DEFUSE");
-  const [defuseStyle, setDefuseStyle] = useState<CSSProperties>({});
-
-  const timeLeftRef = useRef(START_TIME);
-  const isExplodedRef = useRef(false);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const defuseRef = useRef<() => void>(() => {});
+  const [seconds, setSeconds] = useState(START_TIME);
+  const [phase, setPhase] = useState<Phase>("armed");
+  const critical = phase === "armed" && seconds <= 10;
+  const shaking = critical && seconds <= 5;
 
   useEffect(() => {
-    let interval: ReturnType<typeof setInterval>;
-    let defuseTimer: ReturnType<typeof setTimeout>;
-
-    const saveTimerState = () => {
-      try {
-        localStorage.setItem("bombTimeLeft", String(timeLeftRef.current));
-        localStorage.setItem("bombTimestamp", String(Date.now()));
-      } catch {
-        /* ignore */
-      }
-    };
-
-    const clearTimerState = () => {
-      try {
-        localStorage.removeItem("bombTimeLeft");
-        localStorage.removeItem("bombTimestamp");
-      } catch {
-        /* ignore */
-      }
-    };
-
-    const loadTimerState = () => {
-      let saved: string | null = null;
-      let savedTs: string | null = null;
-      try {
-        saved = localStorage.getItem("bombTimeLeft");
-        savedTs = localStorage.getItem("bombTimestamp");
-      } catch {
-        /* ignore */
-      }
-      if (saved && savedTs) {
-        const elapsed = Math.floor((Date.now() - parseInt(savedTs)) / 1000);
-        const calculated = Math.max(0, parseInt(saved) - elapsed);
-        // Reset at zero so the page doesn't stay permanently exploded.
-        if (calculated <= 0) {
-          clearTimerState();
-          timeLeftRef.current = START_TIME;
-          isExplodedRef.current = false;
-          return;
-        }
-        timeLeftRef.current = calculated;
-      }
-    };
-
-    // Grab only the elements near the viewport, otherwise fps tanks mid-explosion.
-    const getExplodableElements = (): HTMLElement[] => {
-      const wrapper = document.getElementById("pageWrapper");
-      if (!wrapper) return [];
-      const viewportHeight = window.innerHeight;
-      const scrollY = window.scrollY;
-      const buffer = viewportHeight;
-      const all = wrapper.querySelectorAll<HTMLElement>(
-        "[data-explodable], h1, h2, h3, p, img, a, button",
-      );
-      return Array.from(all).filter((el) => {
-        const rect = el.getBoundingClientRect();
-        const top = rect.top + scrollY;
-        const bottom = top + rect.height;
-        const visibleTop = scrollY - buffer;
-        const visibleBottom = scrollY + viewportHeight + buffer;
-        return bottom > visibleTop && top < visibleBottom;
-      });
-    };
-
-    const explode = () => {
-      isExplodedRef.current = true;
-      const overlay = overlayRef.current;
-      const container = containerRef.current;
-
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
-
-      if (overlay) overlay.classList.add(styles.active);
-
-      document.body.style.transition = "background 1s ease";
-      document.body.style.background =
-        "linear-gradient(135deg, #2a0a0a, #4a1010, #2a0a0a)";
-
-      setTimeout(() => {
-        if (overlay) {
-          overlay.style.transition = "opacity 1.5s ease";
-          overlay.style.opacity = "0";
-        }
-      }, 400);
-
-      const elements = getExplodableElements();
-      const wrapper = document.getElementById("pageWrapper");
-      if (wrapper) wrapper.style.pointerEvents = "none";
-
-      // Batch reads then writes so the animation stays smooth.
-      const elementData = elements.map((el) => ({
-        el,
-        rect: el.getBoundingClientRect(),
-      }));
-
-      const animations = elementData.map((_, index) => ({
-        angle: Math.random() * 360,
-        distance: 800 + Math.random() * 2000,
-        rotateAmount: (Math.random() - 0.5) * 1440,
-        duration: 0.8 + Math.random() * 1.5,
-        opacityDuration: 1.5 + Math.random(),
-        scale: Math.random() * 0.3,
-        delay: index * 15,
-      }));
-
-      elementData.forEach(({ el }) => {
-        el.style.willChange = "transform, opacity";
-      });
-
-      requestAnimationFrame(() => {
-        elementData.forEach(({ el }, index) => {
-          const anim = animations[index];
-          setTimeout(() => {
-            const x = Math.cos((anim.angle * Math.PI) / 180) * anim.distance;
-            const y =
-              Math.sin((anim.angle * Math.PI) / 180) * anim.distance + 1500;
-            el.style.transition = `transform ${anim.duration}s ease-out, opacity ${anim.opacityDuration}s ease-out`;
-            el.style.transform = `translate(${x}px, ${y}px) rotate(${anim.rotateAmount}deg) scale(${anim.scale})`;
-            el.style.opacity = "0";
-          }, anim.delay);
-        });
-
-        setTimeout(() => {
-          elementData.forEach(({ el }) => {
-            el.style.willChange = "auto";
-          });
-        }, 3000);
-      });
-
-      if (container) {
-        container.style.transition = "opacity 0.5s ease, transform 0.5s ease";
-        container.style.opacity = "0";
-        container.style.transform = "scale(0.8)";
-        setTimeout(() => {
-          container.style.display = "none";
-        }, 500);
-      }
-    };
-
-    const tick = () => {
-      timeLeftRef.current -= 1;
-      setTimeLeft(timeLeftRef.current);
-      saveTimerState();
-
-      if (timeLeftRef.current <= 10) {
-        setCritical(true);
-        setTimerColor("#ff0000");
-      }
-
-      if (timeLeftRef.current <= 5) {
-        document.getElementById("pageWrapper")?.classList.add("shake");
-      }
-
-      if (timeLeftRef.current <= 0) {
-        clearInterval(interval);
-        saveTimerState();
-        explode();
-      }
-    };
-
-    // --- init ---
-    loadTimerState();
-    setTimeLeft(timeLeftRef.current);
-    if (timeLeftRef.current <= 10) {
-      setCritical(true);
-      setTimerColor("#ff0000");
+    if (phase === "spent") return;
+    if (phase === "defused") {
+      const rearm = window.setTimeout(() => setPhase("armed"), 1000);
+      return () => window.clearTimeout(rearm);
     }
-    interval = setInterval(tick, 1000);
 
-    // Expose defuse to the click handler via the ref-backed closure.
-    defuseRef.current = () => {
-      if (isExplodedRef.current) return;
-      timeLeftRef.current = START_TIME;
-      setTimeLeft(START_TIME);
-      setTimerColor("#00ff00");
-      setCritical(false);
-      document.getElementById("pageWrapper")?.classList.remove("shake");
-      clearTimerState();
-      isExplodedRef.current = false;
+    if (phase === "bursting") {
+      const wrapper = document.getElementById("pageWrapper")!;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const animations = reducedMotion ? [] : tossPagePieces(wrapper);
+      const settle = window.setTimeout(() => setPhase("spent"), BLAST_DURATION);
+      return () => {
+        window.clearTimeout(settle);
+        for (const animation of animations) {
+          animation.cancel();
+        }
+      };
+    }
 
-      setDefuseLabel("DEFUSED!");
-      setDefuseStyle({ background: "linear-gradient(135deg, #00ff00, #00aa00)" });
-      clearTimeout(defuseTimer);
-      defuseTimer = setTimeout(() => {
-        setDefuseLabel("DEFUSE");
-        setDefuseStyle({});
-      }, 1000);
+    const end = countdownEnd();
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setSeconds(remaining);
+      if (remaining === 0) {
+        clearCountdown();
+        setPhase("bursting");
+      }
     };
+    tick();
+    const interval = window.setInterval(tick, 250);
+    return () => window.clearInterval(interval);
+  }, [phase]);
 
-    return () => {
-      clearInterval(interval);
-      clearTimeout(defuseTimer);
-    };
-  }, []);
+  useEffect(() => {
+    if (!shaking) return;
+    const wrapper = document.getElementById("pageWrapper")!;
+    wrapper.classList.add("shake");
+    return () => wrapper.classList.remove("shake");
+  }, [shaking]);
 
+  function defuse() {
+    if (phase !== "armed") return;
+    clearCountdown();
+    setSeconds(START_TIME);
+    setPhase("defused");
+  }
+
+  if (phase === "spent") return null;
+  if (phase === "bursting") return <BombBurst />;
+
+  const defused = phase === "defused";
   return (
-    <>
-      <div
-        className={cx(styles.root, critical && styles.critical)}
-        ref={containerRef}
-      >
-        <div className={styles.fuse}>
-          <span className={styles.spark}></span>
-        </div>
-        <div className={styles.cap}></div>
-        <div className={styles.sphere}>
-          <span className={styles.timer} style={{ color: timerColor }}>
-            {timeLeft}
-          </span>
-        </div>
-        <button
-          className={styles.defuseBtn}
-          style={defuseStyle}
-          onClick={() => defuseRef.current()}
-        >
-          {defuseLabel}
-        </button>
-      </div>
-      <div className={styles.explosionOverlay} ref={overlayRef}></div>
-    </>
+    <div className={cx(styles.root, critical && styles.critical, defused && styles.defused)}>
+      <BombArt seconds={seconds} fuseRemaining={seconds / START_TIME} defused={defused} />
+      <span className={styles.srOnly} role="timer">{seconds} seconds left</span>
+      <button type="button" className={styles.defuseBtn} onClick={defuse} aria-disabled={defused}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          {defused ? <path d="m4 12 5 5L20 6" /> : (
+            <>
+              <circle cx="5" cy="7" r="3" /><circle cx="5" cy="17" r="3" />
+              <path d="m7.5 8.5 13 10m-13 -3 13 -10" />
+            </>
+          )}
+        </svg>
+        <span aria-live="polite">{defused ? "Defused!" : "Defuse"}</span>
+      </button>
+    </div>
   );
 }

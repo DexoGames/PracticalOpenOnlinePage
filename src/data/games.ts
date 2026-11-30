@@ -1,17 +1,20 @@
 import type { Game } from "../types/content";
 
-export const GAMES_DATA: Game[] = [
+const allGames: Game[] = [
   {
     id: "game0",
     title: "Pub Team Manager",
     genre: "Football Management",
     platform: "pc",
     description:
-      "Manage a club at the very bottom of the English football pyramid, with all the challenges that go along with it.",
+      "Manage a club at the very bottom of the English football pyramid, with all the challenges that go along with it. Build your tactics around a squad with its own personalities and morale.",
     year: "2026",
-    image: "/images/games/pubteam-cover.jpg",
-    imageFocus: "left",
-    tags: ["Unity", "Match Simulation", "Complex Data Structures"],
+    image: "/images/games/pubteam-cover.webp",
+    screenshot: {
+      alt: "Pub Team Manager’s tactics screen with a 4-3-3 formation, player morale, bench and tactical stats.",
+      background: "#241917",
+    },
+    tags: ["Unity", "C#", "Simulation Algorithms"],
     featured: true,
     featuredOrder: 4,
     inDevelopment: true,
@@ -28,7 +31,7 @@ export const GAMES_DATA: Game[] = [
     image: "/images/games/pileup-cover.jpg",
     tags: ["Unity", "Online Leaderboards"],
     featured: true,
-    featuredOrder: 5,
+    featuredOrder: 9,
     inDevelopment: false,
     links: {
       play: "https://apps.apple.com/app/pile-up-2/id6473653290",
@@ -53,15 +56,17 @@ export const GAMES_DATA: Game[] = [
   {
     id: "game3",
     title: "Gridlock+",
+    hidden: true,
     genre: "Strategy",
     platform: "mobile",
     description:
-      "Play Gridlock (dots and boxes on steroids) and compete online or against AI. Or play a selection of other unique and challenging games.",
+      "Play Gridlock (dots and boxes on steroids) online or against AI. Draw your own lines to enclose areas, or try one of the other strategy games in the collection.",
     year: "2024",
     image: "/images/games/gridlock-cover.jpg",
     imageFocus: "bottom",
-    tags: ["Unity", "Online Multiplayer", "Online Matchmaking", "AI Opponents"],
+    tags: ["Unity", "C#", "Netcode for GameObjects", "Minimax"],
     featured: false,
+    featuredOrder: 5,
     inDevelopment: false,
     links: {
       play: "https://apps.apple.com/app/gridlock/id6651863189",
@@ -83,3 +88,5 @@ export const GAMES_DATA: Game[] = [
     },
   },
 ];
+
+export const GAMES_DATA = allGames.filter((game) => !game.hidden);

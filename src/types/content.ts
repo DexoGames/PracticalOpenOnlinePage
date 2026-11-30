@@ -27,14 +27,21 @@ export type ImageFocus =
   | "top left" | "top right"
   | "bottom left" | "bottom right";
 
+export interface ProjectScreenshot {
+  alt: string;
+  background: string;
+}
+
 export interface Game {
   id: string;
+  hidden?: boolean;
   title: string;
   genre?: string;
   platform?: Platform;
   description: string;
   year?: string;
   image: string;
+  screenshot?: ProjectScreenshot;
   /** Controls object-position when the cover image is cropped. Defaults to "center". */
   imageFocus?: ImageFocus;
   tags: string[];
@@ -51,6 +58,7 @@ export interface Project {
   subtext?: string;
   description: string;
   image: string;
+  screenshot?: ProjectScreenshot;
   /** Controls object-position when the cover image is cropped. Defaults to "center". */
   imageFocus?: ImageFocus;
   tags: string[];
@@ -82,13 +90,14 @@ export interface PhotosData {
 
 export interface Profile {
   name: string;
-  tagline: string;
+  role: string;
   photo: string;
   heroBio: string;
-  aboutParagraphs: string[];
+  education: string;
+  internship: string;
+  experienceDetails: { title: string; text: string }[];
   email: string;
   footerYear: number;
-  footerText: string;
 }
 
 export interface SkillCategory {

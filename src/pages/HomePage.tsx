@@ -30,27 +30,27 @@ export function HomePage() {
   return (
     <>
       <Navbar variant="home" />
-      <Hero />
-      <FeaturedSlider />
-      <About />
-      <ProjectsList
-        id="games"
-        icon="fa-gamepad"
-        label="My Games"
-        description="Games I've designed, built, and shipped solo, under Dexo Games."
-        cards={gameCards}
-        emptyMessage="No games yet - check back soon!"
-      />
-      <ProjectsList
-        id="projects"
-        icon="fa-folder-open"
-        label="Other Projects"
-        description="Everything else: solo projects and team-made games."
-        cards={projectCards}
-        emptyMessage="No projects yet - check back soon!"
-      />
-      <PhotosStrip />
-      <Contact />
+      <main>
+        <Hero />
+        <FeaturedSlider />
+        <About />
+        <ProjectsList
+          id="projects"
+          icon="fa-folder-open"
+          label="Projects"
+          cards={projectCards}
+          emptyMessage="No projects to show."
+        />
+        <ProjectsList
+          id="games"
+          icon="fa-gamepad"
+          label="Indie Games"
+          cards={gameCards}
+          emptyMessage="No games to show."
+        />
+        <PhotosStrip />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

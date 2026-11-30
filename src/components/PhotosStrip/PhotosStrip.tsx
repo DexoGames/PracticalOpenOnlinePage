@@ -17,7 +17,6 @@ export function PhotosStrip() {
           <SectionHeader
             icon="fa-camera"
             label="Dexo Photos"
-            description="I also do photography!"
             tone="black"
           />
         </div>
@@ -43,7 +42,6 @@ export function PhotosStrip() {
       <div className={styles.btnWrapper}>
         <a href="https://photos.dexo.games/" className={styles.viewMoreBtn}>
           <span>View all photos</span>
-          <i className="fas fa-arrow-right"></i>
         </a>
       </div>
     </section>

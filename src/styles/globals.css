@@ -22,11 +22,6 @@
     --gold-ink: #3a2a02; /* text on gold */
     --gold-sheen: rgba(255, 250, 220, 0.85); /* sharp shine band */
 
-    /* skill category accents — vibrant, sit as text on the dark skills band */
-    --cat-languages: #3aabff;
-    --cat-software: #2fe089;
-    --cat-other: #ffc83a;
-
     --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
 
@@ -93,13 +88,12 @@ img {
     display: block;
 }
 
-/* contains all content except the bomb (so the bomb can shake the page) */
 .page-wrapper {
     position: relative;
 }
 
-.page-wrapper.shake {
-    animation: shake 0.5s infinite;
+@media (prefers-reduced-motion: no-preference) {
+    .page-wrapper.shake { animation: shake 0.5s infinite; }
 }
 
 @keyframes shake {

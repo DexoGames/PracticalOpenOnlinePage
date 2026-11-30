@@ -29,6 +29,13 @@
 .slide {
     flex: 0 0 100%;
     min-width: 0;
+    display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track {
+        transition: none;
+    }
 }
 
 .controls {
