@@ -10,34 +10,62 @@ const skillTags = categories.flatMap(([key, { title, skills }]) =>
   skills.map((skill) => ({ key, title, skill })),
 );
 
-function buildBrickRows(skills: typeof skillTags, maxPerRow: number) {
-  const skillCount = skills.length;
-  if (skillCount === 0) return [];
+/** Space a tag takes beyond its letters (padding, border, breathing room), in characters. */
+const TAG_PADDING = 3;
+/** Extra width given to one end of a staggered row so the rows offset like bricks. */
+const STAGGER = 2.5;
 
-  const rowCount = Math.ceil(skillCount / maxPerRow);
-  const skillsPerRow = Math.floor(skillCount / rowCount);
-  const longerRows = skillCount % rowCount;
-
-  let offset = 0;
-  return Array.from({ length: rowCount }, (_, row) => {
-    const size = row < longerRows ? skillsPerRow + 1 : skillsPerRow;
-    const staggered = row % 2 === 1;
-    const background = staggered ? "var(--black-soft)" : "var(--black)";
-    const weights = skills.slice(offset, offset + size).map(({ skill }, column) => {
-      const stagger = staggered ? 0.36 : 0;
-      const edgeOffset = (Number(column === size - 1) - Number(column === 0)) * stagger;
-      return 1 + Math.min(skill.length, 28) * 0.024 + edgeOffset;
+/** Splits skills, in order, into the fewest rows that fit `budget` characters, balanced in length. */
+function splitRows(lengths: number[], budget: number, maxPerRow: number) {
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  for (let rowCount = Math.ceil(lengths.length / maxPerRow); ; rowCount++) {
+    const target = total / rowCount;
+    const rows: number[][] = [];
+    let row: number[] = [];
+    let used = 0;
+    lengths.forEach((length, index) => {
+      const remainingRows = rowCount - rows.length - 1;
+      const full = row.length >= maxPerRow || used + length + STAGGER > budget;
+      const pastTarget = row.length > 0 && remainingRows > 0 && used + length / 2 > target;
+      if (row.length > 0 && (full || pastTarget)) {
+        rows.push(row);
+        row = [];
+        used = 0;
+      }
+      row.push(index);
+      used += length;
     });
-    const total = weights.reduce((sum, weight) => sum + weight, 0);
-    offset += size;
-
-    return weights.map((weight) => ({ width: `${weight / total * 100}%`, background }));
-  }).flat();
+    rows.push(row);
+    if (rows.length <= rowCount) return rows;
+  }
 }
 
-const rowLayouts = Object.entries({ narrow: 3, small: 5, medium: 8, wide: 10 }).map(
-  ([layout, maxPerRow]) => ({ layout, cells: buildBrickRows(skillTags, maxPerRow) }),
-);
+function buildBrickRows(skills: typeof skillTags, budget: number, maxPerRow: number) {
+  const lengths = skills.map(({ skill }) => skill.length + TAG_PADDING);
+
+  return splitRows(lengths, budget, maxPerRow).flatMap((row, rowIndex) => {
+    const staggered = rowIndex % 2 === 1;
+    const background = staggered ? "var(--black-soft)" : "var(--black)";
+    const weights = row.map((index, column) => {
+      const edge = staggered ? column === row.length - 1 : column === 0;
+      return lengths[index] + (edge && row.length > 1 ? STAGGER : 0);
+    });
+    const total = weights.reduce((sum, weight) => sum + weight, 0);
+
+    return weights.map((weight) => ({ width: `${weight / total * 100}%`, background }));
+  });
+}
+
+// Budgets are the characters that fit across the narrowest screen of each layout.
+const rowLayouts = Object.entries({
+  narrow: [44, 3],
+  small: [66, 5],
+  medium: [110, 8],
+  wide: [160, 10],
+}).map(([layout, [budget, maxPerRow]]) => ({
+  layout,
+  cells: buildBrickRows(skillTags, budget, maxPerRow),
+}));
 
 const skillStyles = skillTags.map((_, index) => {
   const properties: Record<string, number | string> = {};

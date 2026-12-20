@@ -18,34 +18,19 @@ export const PROJECTS_DATA: Project[] = [
     links: { demo: "https://sr.dexo.games" },
   },
   {
-    id: "lyrik",
-    title: "Lyrik",
-    subtext: "Music guessing game",
-    description:
-      "Guess a song from three lyric words in daily, endless or practice mode. I built a catalogue pipeline that fetches and processes lyrics at build time. The game runs in the browser and keeps scores and streaks locally.",
-    image: "/images/projects/lyrik-cover.webp",
-    screenshot: {
-      alt: "Lyrik practice round with a three-word clue and controls to reveal adjacent words.",
-      background: "#101010",
-    },
-    tags: ["React", "TypeScript", "Data Processing"],
-    featured: true,
-    featuredOrder: 3,
-    links: { play: "https://lyrik.dexo.games" },
-  },
-  {
     id: "marsupial",
     title: "Marsupial Studio",
     subtext: "Film simulation for RAW photos",
     description:
-      "Most film filters tint a finished photo. Marsupial Studio starts from the RAW file, the light the sensor actually caught, and replays what would have happened on film: light passing through the lens, exposing the crystals in each colour layer, then being developed and printed. That’s why bright lights bloom and grain grows on smaller film formats, rather than being painted on top. I also wrote an app for my Sony camera that previews the look while I shoot and tells Studio which film each photo should get.",
+      "Most film filters just tint a finished photo. Marsupial Studio takes the RAW file and simulates shooting it on real film: exposing each colour layer, then developing and printing it. A companion app on my Sony camera previews the look as I shoot.",
     image: "/images/projects/marsupial-cover.webp",
     screenshot: {
       alt: "A tree-lined park path split in two: the flat RAW on the left, and the same frame through Marsupial’s Amber film on the right, with richer greens and warmer light.",
       background: "#14170f",
     },
     tags: ["Swift", "Core Image", "Colour Science", "Mac App"],
-    featured: false,
+    featured: true,
+    featuredOrder: 3,
     inDevelopment: true,
     links: {},
   },
@@ -68,6 +53,21 @@ export const PROJECTS_DATA: Project[] = [
       play: "https://damaskus.indigo.spot",
       github: "https://github.com/Lem0naise/damaskus",
     },
+  },
+  {
+    id: "lyrik",
+    title: "Lyrik",
+    subtext: "Music guessing game",
+    description:
+      "Guess a song from three lyric words in daily, endless or practice mode. I built a catalogue pipeline that fetches and processes lyrics at build time. The game runs in the browser and keeps scores and streaks locally.",
+    image: "/images/projects/lyrik-cover.webp",
+    screenshot: {
+      alt: "Lyrik practice round with a three-word clue and controls to reveal adjacent words.",
+      background: "#101010",
+    },
+    tags: ["React", "TypeScript", "Data Processing"],
+    featured: false,
+    links: { play: "https://lyrik.dexo.games" },
   },
   {
       id: "project2",
