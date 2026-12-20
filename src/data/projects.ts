@@ -34,6 +34,22 @@ export const PROJECTS_DATA: Project[] = [
     links: { play: "https://lyrik.dexo.games" },
   },
   {
+    id: "marsupial",
+    title: "Marsupial Studio",
+    subtext: "Film simulation for RAW photos",
+    description:
+      "Most film filters tint a finished photo. Marsupial Studio starts from the RAW file, the light the sensor actually caught, and replays what would have happened on film: light passing through the lens, exposing the crystals in each colour layer, then being developed and printed. That’s why bright lights bloom and grain grows on smaller film formats, rather than being painted on top. I also wrote an app for my Sony camera that previews the look while I shoot and tells Studio which film each photo should get.",
+    image: "/images/projects/marsupial-cover.webp",
+    screenshot: {
+      alt: "A tree-lined park path split in two: the flat RAW on the left, and the same frame through Marsupial’s Amber film on the right, with richer greens and warmer light.",
+      background: "#14170f",
+    },
+    tags: ["Swift", "Core Image", "Colour Science", "Mac App"],
+    featured: false,
+    inDevelopment: true,
+    links: {},
+  },
+  {
     id: "project1",
     title: "Damaskus",
     subtext: "Game Jam Project",
