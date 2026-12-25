@@ -28,7 +28,7 @@ const allGames: Game[] = [
     description:
       "Use a wide variety of shapes to stack your way to the finish line.",
     year: "2023",
-    image: "/images/games/pileup-cover.jpg",
+    image: "/images/games/pileup-cover.webp",
     tags: ["Unity", "Online Leaderboards"],
     featured: true,
     featuredOrder: 9,
@@ -44,7 +44,7 @@ const allGames: Game[] = [
     platform: "mobile",
     description:
       "Climb up a 4-sided beanstalk, switching the sides and avoiding the birds.",
-    image: "/images/games/beanstalk-cover.jpg",
+    image: "/images/games/beanstalk-cover.webp",
     year: "2022",
     tags: ["Unity", "Online Multiplayer", "Pixel Art"],
     featured: false,

@@ -40,7 +40,7 @@ export const PROJECTS_DATA: Project[] = [
     subtext: "Game Jam Project",
     description:
       "My team and I made this mask-swapping puzzle game for Global Game Jam 2026. It won the Southampton Players’ Choice Award.",
-    image: "/images/projects/damaskus-cover.jpg",
+    image: "/images/projects/damaskus-cover.webp",
     tags: ["Godot", "Puzzle Design", "Game Jam", "Git"],
     featured: true,
     featuredOrder: 1,
@@ -90,23 +90,22 @@ export const PROJECTS_DATA: Project[] = [
     },
   },
   {
-    id: "project3",
-    title: "Slate",
-    subtext: "Film Studio Sim",
+    id: "dynastey",
+    title: "Dynastey",
+    subtext: "Royal Drama Sim",
     description:
-      "Take the helm of a new film studio. Buy scripts, hire directors and actors, work within your budget, and try to make a hit.",
-    image: "/images/projects/slate-cover.webp",
+      "A royal family tree that grows, schemes and murders itself while you watch. Bet on who takes the crown, or send a raven with a letter, true or not, and see what they do with it.",
+    image: "/images/projects/dynastey-cover.webp",
     screenshot: {
-      alt: "Slate’s film development screen with script notes, casting controls, a budget and box office forecasts.",
-      background: "#190e0c",
+      alt: "Dynastey’s family tree of illustrated nobles, with hearts drifting between Queen Zita and Duke Rhys, beside a map of the realm split between rival houses.",
+      background: "#0d0d0d",
     },
     tags: ["Simulation", "Web Game"],
     featured: false,
     featuredOrder: 7,
     inDevelopment: false,
     links: {
-      play: "https://slate.dexo.games",
-      github: "https://github.com/DexoGames/Slate",
+      play: "https://dynastey.dexo.games",
     },
   },
   {
@@ -115,7 +114,11 @@ export const PROJECTS_DATA: Project[] = [
     subtext: "Browser Strategy Games",
     description:
       "Play three strategy games in your browser.",
-    image: "/images/projects/versus-cover.jpg",
+    image: "/images/projects/versus-cover.webp",
+    screenshot: {
+      alt: "A three-player game of Gridlock on Versus, with teal, purple and pink lines claiming areas of a dotted grid.",
+      background: "#171717",
+    },
     tags: ["Website", "UI/UX Design"],
     featured: true,
     featuredOrder: 8,
