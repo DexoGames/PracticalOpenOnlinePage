@@ -8,9 +8,9 @@ import styles from "./ProjectRow.module.css";
 
 interface ProjectRowProps {
   card: CardModel;
-  /** Which side the cover image sits on. ("center" reserved for future use.) */
-  imageSide?: "left" | "right" | "center";
-  tone?: "black" | "cream" | "orange";
+  /** Which side the cover image sits on. */
+  imageSide?: "left" | "right";
+  tone?: "black" | "cream";
   priority?: boolean;
 }
 
@@ -26,7 +26,6 @@ export function ProjectRow({
   return (
     <article
       className={cx(styles.row, styles[tone], styles[imageSide])}
-      data-explodable
     >
       <div
         className={cx(styles.media, card.screenshot && styles.screenshot)}
@@ -44,7 +43,7 @@ export function ProjectRow({
         <Badge
           badge={card.badge}
           inDevelopment={card.inDevelopment}
-          className={cx(styles.badge, tone === "orange" && styles.altBadge)}
+          className={styles.badge}
         />
         <h3 className={styles.title}>{card.title}</h3>
         {meta.length > 0 && (

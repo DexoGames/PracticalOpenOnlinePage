@@ -7,14 +7,12 @@ interface BadgeProps {
   badge?: BadgeData;
   /** Shows the default "In Development" badge when no custom badge is set. */
   inDevelopment?: boolean;
-  /** Compact, statically-positioned variant used inside card title rows. */
-  inline?: boolean;
   /** Extra class for context-specific overrides (e.g. featured card). */
   className?: string;
 }
 
 /** The orange dev/award pill. Renders nothing when there's nothing to show. */
-export function Badge({ badge, inDevelopment, inline, className }: BadgeProps) {
+export function Badge({ badge, inDevelopment, className }: BadgeProps) {
   let icon: string;
   let text: string;
   let isAward = false;
@@ -35,7 +33,6 @@ export function Badge({ badge, inDevelopment, inline, className }: BadgeProps) {
       className={cx(
         styles.devBadge,
         isAward && styles.award,
-        inline && styles.inline,
         className,
       )}
     >

@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { PROFILE_DATA } from "../../data/profile";
 import { SKILLS_DATA } from "../../data/skills";
-import { Section } from "../Section/Section";
 import { SectionHeader } from "../SectionHeader/SectionHeader";
 import styles from "./About.module.css";
 
@@ -80,7 +79,7 @@ const skillStyles = skillTags.map((_, index) => {
 
 export function About() {
   return (
-    <Section id="about" tone="cream" bleed>
+    <section id="about" className={styles.section}>
       <div className={styles.content}>
         <SectionHeader icon="fa-user" label="Experience" />
 
@@ -123,13 +122,12 @@ export function About() {
             key={`${key}-${skill}`}
             className={styles.skillTag}
             data-category={key}
-            data-explodable
             style={skillStyles[index]}
           >
-            {skill}<span className={styles.categoryLabel}> ({title})</span>
+            {skill}<span className="sr-only"> ({title})</span>
           </li>
         ))}
       </ul>
-    </Section>
+    </section>
   );
 }

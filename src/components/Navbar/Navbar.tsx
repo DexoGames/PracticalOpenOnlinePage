@@ -16,12 +16,10 @@ interface NavbarProps {
 }
 
 export function Navbar({ variant = "home" }: NavbarProps) {
-  const typedSuffix = useNavBrandTyper(BRAND_SUFFIXES, BRAND_HOLD_TIMES, {
-    enabled: variant === "home",
-  });
+  const typedSuffix = useNavBrandTyper(BRAND_SUFFIXES, BRAND_HOLD_TIMES, variant === "home");
 
   return (
-    <nav className={styles.navbar} aria-label="Main navigation" data-explodable>
+    <nav className={styles.navbar} aria-label="Main navigation">
       <a className={styles.brand} href="/#hero" aria-label="Dexo Games home">
         Dexo.<span className={styles.brandSuffix}>{variant === "photos" ? "Photos" : typedSuffix}</span>
       </a>

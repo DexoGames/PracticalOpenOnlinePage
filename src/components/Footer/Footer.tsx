@@ -3,7 +3,7 @@ import styles from "./Footer.module.css";
 
 export function Footer() {
   return (
-    <footer className={styles.footer} data-explodable>
+    <footer className={styles.footer}>
       <div className={styles.inner}>
         <small>&copy; {PROFILE_DATA.footerYear} {PROFILE_DATA.name}</small>
         <a href="#top">Back to top</a>

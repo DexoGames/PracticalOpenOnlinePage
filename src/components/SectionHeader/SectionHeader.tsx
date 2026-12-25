@@ -8,20 +8,26 @@ interface SectionHeaderProps {
   tone?: "black" | "cream";
 }
 
-/** Section label block: orange icon badge + bold mono label + short description. */
+/** Section label block: orange icon badge + bold mono label. */
 export function SectionHeader({
   icon,
   label,
   tone = "cream",
 }: SectionHeaderProps) {
-  return (
+  const header = (
     <header className={cx(styles.header, styles[tone])}>
-      <div className={styles.left}>
-        <span className={styles.badge} aria-hidden="true">
-          <i className={`fas ${icon}`}></i>
-        </span>
-        <h2 className={styles.label}>{label}</h2>
-      </div>
+      <span className={styles.badge} aria-hidden="true">
+        <i className={`fas ${icon}`}></i>
+      </span>
+      <h2 className={styles.label}>{label}</h2>
     </header>
+  );
+
+  // The black tone sits in its own band above full-bleed content.
+  if (tone !== "black") return header;
+  return (
+    <div className={styles.headerBand}>
+      <div className={styles.headerInner}>{header}</div>
+    </div>
   );
 }

@@ -7,7 +7,7 @@ export function Hero() {
   const github = SOCIALS_DATA.find((social) => social.id === "github");
 
   return (
-    <header className={styles.hero} id="hero" data-explodable>
+    <header className={styles.hero} id="hero">
       <div className={styles.inner}>
         <img className={styles.avatar} src={PROFILE_DATA.photo} alt="" width={96} height={96} />
         <div className={styles.intro}>

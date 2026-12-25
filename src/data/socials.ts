@@ -27,6 +27,3 @@ export const SOCIALS_DATA: Social[] = [
     customImage: true,
   },
 ];
-
-/** Social ids surfaced as dedicated contact buttons in the Contact section. */
-export const CONTACT_METHODS: string[] = ["linkedin"];

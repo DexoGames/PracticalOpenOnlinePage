@@ -34,7 +34,7 @@ function clearCountdown() {
 }
 
 function tossPagePieces(wrapper: HTMLElement) {
-  const pieces = wrapper.querySelectorAll<HTMLElement>("h1, h2, h3, p, img, a, button, [data-explodable] li");
+  const pieces = wrapper.querySelectorAll<HTMLElement>("h1, h2, h3, p, img, a, button, li");
   const visible = Array.from(pieces).filter((piece) => {
     if (piece.closest("[inert]") || piece.parentElement?.closest("a, button, li")) return false;
     const rect = piece.getBoundingClientRect();
@@ -120,7 +120,7 @@ export function Bomb() {
   return (
     <div className={cx(styles.root, critical && styles.critical, defused && styles.defused)}>
       <BombArt seconds={seconds} fuseRemaining={seconds / START_TIME} defused={defused} />
-      <span className={styles.srOnly} role="timer">{seconds} seconds left</span>
+      <span className="sr-only" role="timer">{seconds} seconds left</span>
       <button type="button" className={styles.defuseBtn} onClick={defuse} aria-disabled={defused}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           {defused ? <path d="m4 12 5 5L20 6" /> : (

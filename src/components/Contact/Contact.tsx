@@ -4,7 +4,7 @@ import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
-    <section id="contact" className={styles.contact} data-explodable>
+    <section id="contact" className={styles.contact}>
       <div className={styles.inner}>
         <h2 className={styles.heading}>Contact</h2>
         <div className={styles.actions}>
@@ -13,7 +13,7 @@ export function Contact() {
             {PROFILE_DATA.email}
           </a>
         </div>
-        <SocialLinks large onOrange />
+        <SocialLinks />
       </div>
     </section>
   );

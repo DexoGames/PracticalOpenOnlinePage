@@ -4,8 +4,6 @@
 export interface ProjectLinks {
   /** Game: store / play link. Project: primary play link. */
   play?: string;
-  /** Game: source-code link. */
-  source?: string;
   /** Project: live demo link. */
   demo?: string;
   /** Project: GitHub repository link. */
@@ -18,7 +16,7 @@ export interface Badge {
   icon?: string;
 }
 
-export type Platform = "mobile" | "pc" | string;
+export type Platform = "mobile" | "pc";
 
 export type ImageFocus =
   | "center"
@@ -37,7 +35,7 @@ export interface Game {
   hidden?: boolean;
   title: string;
   genre?: string;
-  platform?: Platform;
+  platform: Platform;
   description: string;
   year?: string;
   image: string;
@@ -69,18 +67,13 @@ export interface Project {
   links: ProjectLinks;
 }
 
-/** A featured carousel item is a game or project flagged with its kind. */
-export type FeaturedItem =
-  | (Game & { isGame: true })
-  | (Project & { isGame: false });
-
 export interface Photo {
   id: string;
   title: string;
   image: string;
   alt: string;
   /** ISO date string (YYYY-MM-DD) of when the photo was taken, used for sorting and display. */
-  dateTaken?: string;
+  dateTaken: string;
 }
 
 export interface PhotosData {

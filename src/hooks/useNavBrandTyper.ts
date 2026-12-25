@@ -1,15 +1,12 @@
 import { useEffect, useState } from "react";
 
-interface TyperOptions {
-  enabled?: boolean;
-  typeSpeed?: number;
-  deleteSpeed?: number;
-  pause?: number;
-}
+const TYPE_SPEED = 100;
+const DELETE_SPEED = 50;
+const PAUSE = 300;
 
 /**
  * Cycles the animated nav-brand suffix: holds each word, deletes it, pauses,
- * then types the next one — mirroring the original index.html typewriter.
+ * then types the next one.
  *
  * @param suffixes  Words to cycle through (display starts on suffixes[0]).
  * @param holdTimes How long (ms) to hold each word, indexed by suffix.
@@ -17,7 +14,7 @@ interface TyperOptions {
 export function useNavBrandTyper(
   suffixes: string[],
   holdTimes: number[],
-  { enabled = true, typeSpeed = 100, deleteSpeed = 50, pause = 300 }: TyperOptions = {},
+  enabled: boolean,
 ): string {
   const [text, setText] = useState(suffixes[0] ?? "");
 
@@ -27,7 +24,6 @@ export function useNavBrandTyper(
     let index = 0;
     let timer: ReturnType<typeof setTimeout>;
     let interval: ReturnType<typeof setInterval>;
-    let cancelled = false;
 
     const typeText = (word: string, done: () => void) => {
       let i = 0;
@@ -37,21 +33,21 @@ export function useNavBrandTyper(
         setText(word.slice(0, i));
         if (i >= word.length) {
           clearInterval(interval);
-          if (!cancelled) done();
+          done();
         }
-      }, typeSpeed);
+      }, TYPE_SPEED);
     };
 
     const deleteText = (done: () => void) => {
       let len = suffixes[index].length;
       interval = setInterval(() => {
         len--;
-        setText(suffixes[index].slice(0, Math.max(0, len)));
+        setText(suffixes[index].slice(0, len));
         if (len <= 0) {
           clearInterval(interval);
-          if (!cancelled) done();
+          done();
         }
-      }, deleteSpeed);
+      }, DELETE_SPEED);
     };
 
     const cycle = () => {
@@ -59,7 +55,7 @@ export function useNavBrandTyper(
       timer = setTimeout(() => {
         deleteText(() => {
           index = (index + 1) % suffixes.length;
-          timer = setTimeout(() => typeText(suffixes[index], cycle), pause);
+          timer = setTimeout(() => typeText(suffixes[index], cycle), PAUSE);
         });
       }, holdTime);
     };
@@ -67,11 +63,10 @@ export function useNavBrandTyper(
     cycle();
 
     return () => {
-      cancelled = true;
       clearTimeout(timer);
       clearInterval(interval);
     };
-  }, [enabled, suffixes, holdTimes, typeSpeed, deleteSpeed, pause]);
+  }, [enabled, suffixes, holdTimes]);
 
   return text;
 }

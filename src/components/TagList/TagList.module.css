@@ -16,9 +16,3 @@
     opacity: 0.85;
     white-space: nowrap;
 }
-
-/* compact variant (featured slide) */
-.compact span {
-    font-size: 0.6rem;
-    padding: 3px 7px;
-}

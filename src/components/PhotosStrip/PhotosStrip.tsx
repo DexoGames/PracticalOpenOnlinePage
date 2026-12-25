@@ -1,26 +1,17 @@
 import { PHOTOS_DATA } from "../../data/photos";
 import { placeholderOnError, thumbnailFor } from "../../lib/image";
+import { Button } from "../Button/Button";
 import { SectionHeader } from "../SectionHeader/SectionHeader";
 import styles from "./PhotosStrip.module.css";
 
 export function PhotosStrip() {
   const featured = PHOTOS_DATA.featured;
-  if (!featured || featured.length === 0) return null;
-
   // Duplicate so the marquee can loop seamlessly (translateX -50%).
   const photos = [...featured, ...featured];
 
   return (
-    <section id="photos" className={styles.photos} data-explodable>
-      <div className={styles.headerBand}>
-        <div className={styles.headerInner}>
-          <SectionHeader
-            icon="fa-camera"
-            label="Dexo Photos"
-            tone="black"
-          />
-        </div>
-      </div>
+    <section id="photos" className={styles.photos}>
+      <SectionHeader icon="fa-camera" label="Dexo Photos" tone="black" />
 
       <div className={styles.scrollWrapper}>
         <div className={styles.scrollTrack}>
@@ -40,9 +31,9 @@ export function PhotosStrip() {
       </div>
 
       <div className={styles.btnWrapper}>
-        <a href="https://photos.dexo.games/" className={styles.viewMoreBtn}>
-          <span>View all photos</span>
-        </a>
+        <Button href="https://photos.dexo.games/" variant="secondary" external={false}>
+          View all photos
+        </Button>
       </div>
     </section>
   );

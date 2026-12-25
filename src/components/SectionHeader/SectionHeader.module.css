@@ -1,17 +1,9 @@
 .header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px 32px;
+    gap: 14px;
     padding-bottom: 20px;
     border-bottom: 2px solid currentColor;
-}
-
-.left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
 }
 
 .badge {
@@ -44,8 +36,19 @@
     color: var(--bone);
 }
 
-@media (max-width: 640px) {
-    .header {
-        gap: 10px 16px;
+.headerBand {
+    background: var(--black);
+    color: var(--bone);
+}
+
+.headerInner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 40px 40px;
+}
+
+@media (max-width: 768px) {
+    .headerInner {
+        padding: 36px 18px 28px;
     }
 }

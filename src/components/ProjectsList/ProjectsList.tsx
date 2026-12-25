@@ -8,7 +8,6 @@ interface ProjectsListProps {
   icon: string;
   label: string;
   cards: CardModel[];
-  emptyMessage: string;
 }
 
 /** Section header + stacked full-bleed rows that alternate tone and image side. */
@@ -17,34 +16,19 @@ export function ProjectsList({
   icon,
   label,
   cards,
-  emptyMessage,
 }: ProjectsListProps) {
   return (
-    <section id={id} className={styles.section} data-explodable>
-      <div className={styles.headerBand}>
-        <div className={styles.headerInner}>
-          <SectionHeader
-            icon={icon}
-            label={label}
-            tone="black"
-          />
-        </div>
-      </div>
+    <section id={id} className={styles.section}>
+      <SectionHeader icon={icon} label={label} tone="black" />
 
-      {cards.length === 0 ? (
-        <div className={styles.empty}>
-          <p>{emptyMessage}</p>
-        </div>
-      ) : (
-        cards.map((card, i) => (
-          <ProjectRow
-            key={card.id}
-            card={card}
-            tone={i % 2 === 0 ? "cream" : "black"}
-            imageSide={i % 2 === 0 ? "left" : "right"}
-          />
-        ))
-      )}
+      {cards.map((card, i) => (
+        <ProjectRow
+          key={card.id}
+          card={card}
+          tone={i % 2 === 0 ? "cream" : "black"}
+          imageSide={i % 2 === 0 ? "left" : "right"}
+        />
+      ))}
     </section>
   );
 }

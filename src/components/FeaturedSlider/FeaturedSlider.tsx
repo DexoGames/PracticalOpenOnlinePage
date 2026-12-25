@@ -30,7 +30,7 @@ export function FeaturedSlider() {
   const [autoplay, setAutoplay] = useState(true);
   const [hovering, setHovering] = useState(false);
   const [readingSlide, setReadingSlide] = useState(false);
-  const rotating = autoplay && !hovering && !readingSlide && cards.length > 1;
+  const rotating = autoplay && !hovering && !readingSlide;
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -48,19 +48,13 @@ export function FeaturedSlider() {
     return () => window.clearTimeout(timer);
   }, [index, rotating]);
 
-  if (cards.length === 0) return null;
-
   const move = (direction: number) => {
     setIndex((current) => (current + direction + cards.length) % cards.length);
   };
 
   return (
-    <section id="featured" className={styles.section} aria-label="Featured work" aria-roledescription="carousel" data-explodable>
-      <div className={styles.headerBand}>
-        <div className={styles.headerInner}>
-          <SectionHeader icon="fa-star" label="Featured work" tone="black" />
-        </div>
-      </div>
+    <section id="featured" className={styles.section} aria-label="Featured work" aria-roledescription="carousel">
+      <SectionHeader icon="fa-star" label="Featured work" tone="black" />
 
       <div
         id="featured-slides"
@@ -89,29 +83,27 @@ export function FeaturedSlider() {
         </div>
       </div>
 
-      {cards.length > 1 && (
-        <div className={styles.controls}>
-          <span className={styles.counter} aria-label={`Slide ${index + 1} of ${cards.length}`}>
-            {pad(index + 1)} <span className={styles.slash}>/</span> {pad(cards.length)}
-          </span>
-          <div className={styles.btns}>
-            <button type="button" aria-controls="featured-slides" aria-label="Previous featured project" onClick={() => move(-1)}>
-              <i className="fas fa-arrow-left" aria-hidden="true"></i>
-            </button>
-            <button type="button" aria-controls="featured-slides" aria-label="Next featured project" onClick={() => move(1)}>
-              <i className="fas fa-arrow-right" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              aria-controls="featured-slides"
-              aria-label={autoplay ? "Pause carousel" : "Play carousel"}
-              onClick={() => setAutoplay((playing) => !playing)}
-            >
-              <i className={autoplay ? "fas fa-pause" : "fas fa-play"} aria-hidden="true"></i>
-            </button>
-          </div>
+      <div className={styles.controls}>
+        <span className={styles.counter} aria-label={`Slide ${index + 1} of ${cards.length}`}>
+          {pad(index + 1)} <span className={styles.slash}>/</span> {pad(cards.length)}
+        </span>
+        <div className={styles.btns}>
+          <button type="button" aria-controls="featured-slides" aria-label="Previous featured project" onClick={() => move(-1)}>
+            <i className="fas fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" aria-controls="featured-slides" aria-label="Next featured project" onClick={() => move(1)}>
+            <i className="fas fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            aria-controls="featured-slides"
+            aria-label={autoplay ? "Pause carousel" : "Play carousel"}
+            onClick={() => setAutoplay((playing) => !playing)}
+          >
+            <i className={autoplay ? "fas fa-pause" : "fas fa-play"} aria-hidden="true"></i>
+          </button>
         </div>
-      )}
+      </div>
     </section>
   );
 }

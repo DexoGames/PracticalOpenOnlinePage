@@ -24,25 +24,17 @@ export interface CardModel {
   imageFocus?: ImageFocus;
 }
 
-function platformLabel(platform?: string): string {
-  if (platform === "mobile") return "Mobile Game";
-  if (platform === "pc") return "PC Game";
-  return "Game";
-}
-
 export function gameToCard(game: Game): CardModel {
   const links: CardLink[] = [];
   if (game.links.play)
     links.push({ label: "Play Now", href: game.links.play, variant: "primary" });
-  if (game.links.source)
-    links.push({ label: "View Source", href: game.links.source, variant: "secondary" });
 
   return {
     id: game.id,
     title: game.title,
     image: game.image,
     screenshot: game.screenshot,
-    typeLabel: platformLabel(game.platform),
+    typeLabel: game.platform === "mobile" ? "Mobile Game" : "PC Game",
     description: game.description,
     tags: game.tags,
     inDevelopment: !!game.inDevelopment,

@@ -1,27 +1,11 @@
-import { cx } from "../../lib/cx";
 import { SOCIALS_DATA } from "../../data/socials";
 import styles from "./SocialLinks.module.css";
 
-interface SocialLinksProps {
-  /** Larger icons (used in the Contact section). */
-  large?: boolean;
-  /** Adjust hover colours for use on an orange background. */
-  onOrange?: boolean;
-}
-
-/** Row of square social icon links (hero + contact). */
-export function SocialLinks({ large, onOrange }: SocialLinksProps) {
-  const activeSocials = SOCIALS_DATA.filter((s) => s.url);
-
+/** Row of square social icon links (contact). */
+export function SocialLinks() {
   return (
-    <div
-      className={cx(
-        styles.socialLinks,
-        large && styles.large,
-        onOrange && styles.onOrange,
-      )}
-    >
-      {activeSocials.map((social) => (
+    <div className={styles.socialLinks}>
+      {SOCIALS_DATA.map((social) => (
         <a
           key={social.id}
           href={social.url}

@@ -13,10 +13,6 @@
     flex-direction: row-reverse;
 }
 
-.center {
-    flex-direction: column;
-}
-
 .cream {
     background: var(--cream);
     color: var(--ink);
@@ -25,33 +21,6 @@
 .black {
     background: var(--black);
     color: var(--bone);
-}
-
-.orange {
-    background: var(--orange);
-    color: var(--orange-ink);
-}
-
-/* on orange, the orange accents/badge/buttons would vanish — recolour them */
-.orange .meta {
-    color: var(--orange-ink);
-}
-
-.orange .altBadge {
-    background: var(--black);
-    color: var(--cream);
-}
-
-.orange .links a {
-    background: var(--black);
-    color: var(--cream);
-    border-color: var(--black);
-}
-
-.orange .links a:hover {
-    background: var(--cream);
-    color: var(--orange-ink);
-    border-color: var(--cream);
 }
 
 .media {
@@ -124,10 +93,6 @@
 
 .black .desc {
     color: var(--bone-dim);
-}
-
-.orange .desc {
-    color: rgba(42, 15, 6, 0.74);
 }
 
 .links {

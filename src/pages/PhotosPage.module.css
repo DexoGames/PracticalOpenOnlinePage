@@ -58,6 +58,7 @@
 }
 
 .galleryItem {
+    border: 0;
     position: relative;
     overflow: hidden;
     cursor: pointer;

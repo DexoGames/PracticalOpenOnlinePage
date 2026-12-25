@@ -15,7 +15,6 @@
     --bone-dim: #8f897c; /* muted text on black */
 
     --line-on-cream: rgba(20, 19, 15, 0.12);
-    --line-on-black: rgba(236, 230, 219, 0.10);
 
     /* gold award accent */
     --gold: #e8b923;
@@ -24,8 +23,6 @@
 
     --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
-
-    --radius: 0px; /* everything is square */
 }
 
 * {
@@ -86,6 +83,15 @@ body {
 
 img {
     display: block;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .page-wrapper {

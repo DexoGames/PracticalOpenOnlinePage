@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 import { GAMES_DATA } from "../data/games";
 import { PROJECTS_DATA } from "../data/projects";
 import { gameToCard, projectToCard } from "../lib/cards";
-import { scrollToSection } from "../lib/scroll";
 import { Navbar } from "../components/Navbar/Navbar";
 import { Hero } from "../components/Hero/Hero";
 import { FeaturedSlider } from "../components/FeaturedSlider/FeaturedSlider";
@@ -19,7 +18,7 @@ export function HomePage() {
   // Scroll to a hash target (e.g. /#about) once sections have rendered.
   useEffect(() => {
     if (location.hash) {
-      const id = setTimeout(() => scrollToSection(location.hash), 0);
+      const id = setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 0);
       return () => clearTimeout(id);
     }
   }, [location.hash]);
@@ -39,14 +38,12 @@ export function HomePage() {
           icon="fa-folder-open"
           label="Projects"
           cards={projectCards}
-          emptyMessage="No projects to show."
         />
         <ProjectsList
           id="games"
           icon="fa-gamepad"
           label="Indie Games"
           cards={gameCards}
-          emptyMessage="No games to show."
         />
         <PhotosStrip />
         <Contact />
